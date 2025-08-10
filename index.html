@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>سيرفرنا الأسطوري</title>
+<style>
+  /* إعدادات عامة */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: #e0eefe;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* الهيدر */
+  header {
+    background: rgba(20, 50, 100, 0.95);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.5);
+  }
+  header .logo {
+    font-weight: 900;
+    font-size: 28px;
+    color: #a8cfff;
+    user-select: none;
+    letter-spacing: 2px;
+    cursor: default;
+  }
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+  }
+  nav ul li {
+    margin-left: 25px;
+  }
+  nav ul li a {
+    color: #d0e8ff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    position: relative;
+    transition: color 0.3s ease;
+  }
+  nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 3px;
+    bottom: -5px;
+    right: 0;
+    background: #2a74ff;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+  }
+  nav ul li a:hover {
+    color: #ffffff;
+  }
+  nav ul li a:hover::after {
+    width: 100%;
+  }
+
+  /* المحتوى الرئيسي */
+  main {
+    flex: 1;
+    max-width: 900px;
+    margin: 60px auto 40px auto;
+    background: rgba(255 255 255 / 0.1);
+    border-radius: 12px;
+    padding: 35px 50px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.45);
+    text-align: right;
+  }
+
+  main img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    box-shadow: 0 0 25px rgba(42,116,255,0.8);
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    transition: transform 0.6s ease;
+  }
+  main img:hover {
+    transform: scale(1.05) rotate(1deg);
+  }
+
+  main h1 {
+    margin-top: 0;
+    color: #a8cfff;
+    text-align: center;
+    font-size: 32px;
+    letter-spacing: 1.5px;
+    margin-bottom: 30px;
+  }
+  main p, main li {
+    line-height: 1.8;
+    font-size: 17px;
+    color: #d0e8ff;
+  }
+  main ul {
+    padding-right: 20px;
+    margin-bottom: 30px;
+  }
+  main ul li {
+    margin-bottom: 10px;
+  }
+
+  /* روابط السيرفر واللعبة */
+  .links {
+    text-align: center;
+    margin-top: 10px;
+  }
+  .links a {
+    display: inline-block;
+    background: linear-gradient(135deg, #2a74ff, #1463d3);
+    color: white;
+    padding: 16px 36px;
+    border-radius: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 0 20px #2a74ffcc;
+    transition: background 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease;
+    margin: 12px 12px 0 0;
+    letter-spacing: 1px;
+    user-select: none;
+  }
+  .links a:hover {
+    background: linear-gradient(135deg, #1463d3, #2a74ff);
+    box-shadow: 0 0 35px #2a74ffdd;
+    transform: translateY(-4px) scale(1.05);
+  }
+
+  /* الفوتر */
+  footer {
+    background: rgba(20, 50, 100, 0.95);
+    padding: 18px 30px;
+    text-align: center;
+    color: #a8cfff;
+    font-size: 15px;
+    user-select: none;
+    box-shadow: inset 0 1px 3px rgba(255 255 255 / 0.15);
+  }
+  footer a {
+    color: #d0e8ff;
+    text-decoration: none;
+    margin: 0 14px;
+    transition: color 0.3s ease;
+  }
+  footer a:hover {
+    text-decoration: underline;
+    color: #ffffff;
+  }
+
+  /* تجاوب */
+  @media (max-width: 600px) {
+    header {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 20px;
+    }
+    nav ul {
+      flex-direction: column;
+      width: 100%;
+      margin-top: 10px;
+    }
+    nav ul li {
+      margin: 10px 0 0 0;
+    }
+    main {
+      margin: 30px 15px 40px 15px;
+      padding: 25px 20px;
+    }
+    main h1 {
+      font-size: 26px;
+    }
+    main p, main li {
+      font-size: 15px;
+    }
+    .links a {
+      padding: 14px 24px;
+      font-size: 15px;
+      margin: 10px 8px 0 0;
+    }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo">سيرفرنا الأسطوري</div>
+    <nav>
+      <ul>
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#rules">القوانين</a></li>
+        <li><a href="#links">الروابط</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <img src="https://i.postimg.cc/7bc4Gj7H/27352bb1-958e-45f6-8b49-e0fdf58f7130.jpg" alt="تعليمات السيرفر" />
+    <h1 id="rules">تعليمات السيرفر</h1>
+    <ul>
+      <li>ممنوع السب والشتم بجميع أنواعه ✓</li>
+      <li>ممنوع كتابة أشياء غير مخصصة للروم ✓</li>
+      <li>ممنوع الكلام في المواضيع الخاصة (الدين، السياسة، ... إلخ) ✓</li>
+      <li>ممنوع نشر روابط سيرفرات أخرى (سامب، حسابك الشخصي، شوب ... إلخ) ✓</li>
+      <li>ممنوع الإزعاج بالمنشن ✓</li>
+      <li>احترام جميع الأعضاء سواء في الرومات الكتابية أو الصوتية ✓</li>
+      <li>في حال خروجك من السيرفر وإعادة الدخول لتجنب رتبة محظور سيتم مضاعفة المحظور من يومين إلى أربعة أيام ✓</li>
+      <li>يمنع نشر أي شيء مخل بالأداب وخادش للحياء وسيتم حظرك نهائياً ✓</li>
+      <li>عند خروجك من السيرفر تفقد جميع رتبك الأولى ويمنع المطالبة بها مرة أخرى ✓</li>
+      <li>يمنع عرض أي شيء للبيع في جميع الرومات الخاصة بالسيرفر ✓</li>
+      <li>ممنوع تنزيل صورة أي شخص مهما كان السبب ✓</li>
+      <li>أي إداري في سيرفر آخر سيتعرض للباند النهائي ✓</li>
+      <li>أي سب بأي سبب داخل اللعبة أو الديسكورد سيتم تبنيده نهائياً ✓</li>
+    </ul>
+    
+    <h2 id="links">روابط هامة</h2>
+    <div class="links">
+      <a href="https://discord.gg/HeM8Fd2u" target="_blank" rel="noopener noreferrer">رابط السرفر</a>
+      <a href="https://www.mediafire.com/file/7iu6l8c7ibuen8p/SAMP+BY+ALG_39.apk/fi" target="_blank" rel="noopener noreferrer">رابط اللعبة</a>
+    </div>
+  </main>
+
+  <footer id="contact">
+    جميع الحقوق محفوظة &copy; 2025 | للتواصل: <a href="mailto:fgyiuop0@gmail.com">fgyiuop0@gmail.com</a>
+  </footer>
+</body>
+</html>
